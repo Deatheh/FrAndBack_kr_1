@@ -1,0 +1,45 @@
+$dark-primary: #338d92;
+$primary: #4dc6cc;
+$white: #ffffff;
+$black: #000000;
+$card-width: 300px;
+$theme: light;
+
+@mixin img($width) {
+	width: $width;
+}
+
+html {
+    background-color: white;
+    @if $theme == dark {
+        background-color: $black;
+    }
+}
+
+.card {
+    color: white;
+    background-color: $primary;
+    width: $card-width;
+    text-align: center;
+    border-radius: 30px;
+    font-family: Trebuchet MS, sans-serif;
+    @if $theme == dark {
+        background: $white;
+        color: $primary;
+    }
+    &__title {
+        margin: 0 8px;
+        font-size: 30px;
+    }
+    &__description {
+        margin: 0 8px;
+        font-size: 20px;
+    }
+
+    &--accent {
+        border: 3px solid $dark-primary;
+    }
+    .img {
+        @include img($card-width);
+    }
+}
